@@ -1,0 +1,558 @@
+{
+  "_comment": "Kitchen Calculator Configuration — Edit via admin.html only",
+  "version": "1.0",
+  "metadata": {
+    "currencyCode": "OMR",
+    "currencyLabel": "ر.ع",
+    "currencyLabelLong": "ريال عُماني",
+    "installPercent": 12,
+    "upperCabinetMultiplier": 0.75,
+    "counterDepth": 0.65,
+    "defaultLowerLength": 3.0,
+    "defaultUpperLength": 3.0,
+    "lowerLengthMin": 1,
+    "lowerLengthMax": 12,
+    "lowerLengthStep": 0.5,
+    "upperLengthMin": 0,
+    "upperLengthMax": 12,
+    "upperLengthStep": 0.5
+  },
+  "steps": [
+    {
+      "id": "structure",
+      "title": "الهيكل الداخلي (الكاركاس)",
+      "subtitle": "اختر مادة هيكل الخزائن — السعر بالمتر الطولي",
+      "sections": [
+        {
+          "id": "wood",
+          "label": "",
+          "type": "cards",
+          "priceUnit": "م",
+          "selectionMode": "single"
+        },
+        {
+          "id": "door",
+          "label": "واجهة الأبواب",
+          "type": "cards",
+          "priceUnit": "م",
+          "selectionMode": "single",
+          "priceNote": "extra"
+        }
+      ]
+    },
+    {
+      "id": "countertop",
+      "title": "سطح العمل (الكاونتر)",
+      "subtitle": "اختر مادة سطح العمل — السعر بالمتر المربع",
+      "sections": [
+        {
+          "id": "counter",
+          "label": "",
+          "type": "cards",
+          "priceUnit": "م²",
+          "selectionMode": "single"
+        },
+        {
+          "id": "finish",
+          "label": "تشطيب حافة سطح العمل",
+          "type": "cards",
+          "priceUnit": "م",
+          "selectionMode": "single"
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "title": "الملحقات والأنظمة",
+      "subtitle": "المفصلات، المقابض، الارتفاع، والإضاءة",
+      "sections": [
+        {
+          "id": "acc",
+          "label": "المفصلات والسحاب",
+          "type": "cards",
+          "priceUnit": "م",
+          "selectionMode": "single"
+        },
+        {
+          "id": "handle",
+          "label": "نظام فتح الأبواب والمقابض",
+          "type": "cards",
+          "priceUnit": "م",
+          "selectionMode": "single"
+        },
+        {
+          "id": "height",
+          "label": "الارتفاع وتقفيل السقف",
+          "type": "cards",
+          "priceUnit": "م",
+          "selectionMode": "single"
+        },
+        {
+          "id": "light",
+          "label": "الإضاءة المخفية (الوحدات العلوية)",
+          "type": "cards",
+          "priceUnit": "م",
+          "selectionMode": "single"
+        }
+      ]
+    },
+    {
+      "id": "addons",
+      "title": "الأجهزة المدمجة والإضافات",
+      "subtitle": "اختر الأجهزة والملحقات — أدخل الكميات",
+      "sections": [
+        {
+          "id": "addonItems",
+          "label": "",
+          "type": "addons",
+          "selectionMode": "quantity"
+        },
+        {
+          "id": "dimensions",
+          "label": "المقاسات",
+          "type": "dimensions"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "ملخص عرض السعر",
+      "subtitle": "مراجعة جميع الاختيارات — السعر التقديري النهائي",
+      "sections": []
+    }
+  ],
+  "stepLabels": [
+    "الهيكل والأبواب",
+    "سطح العمل",
+    "الملحقات",
+    "الأجهزة",
+    "المراجعة"
+  ],
+  "tierThresholds": {
+    "eco": { "max": 25, "label": "اقتصادي", "class": "eco" },
+    "mid": { "max": 50, "label": "متوسط", "class": "mid" },
+    "gd": { "max": 75, "label": "جيد / متميز", "class": "gd" },
+    "lux": { "max": 100, "label": "فاخر", "class": "lux" }
+  },
+  "wood": [
+    {
+      "id": "chip",
+      "name": "شيب بورد",
+      "desc": "جزيئات خشب مضغوطة — الأوفر",
+      "price": 35,
+      "badge": "eco",
+      "swatch": "p-chip"
+    },
+    {
+      "id": "mdf",
+      "name": "MDF عادي",
+      "desc": "ألياف مضغوطة — للأماكن الجافة",
+      "price": 45,
+      "badge": "eco",
+      "swatch": "p-mdf"
+    },
+    {
+      "id": "mdf_w",
+      "name": "MDF مقاوم للماء",
+      "desc": "طبقة حماية — عمر أطول",
+      "price": 65,
+      "badge": "mid",
+      "swatch": "p-mdf_w"
+    },
+    {
+      "id": "hdf",
+      "name": "HDF عالي الكثافة",
+      "desc": "كثافة عالية — يتحمل الرطوبة",
+      "price": 85,
+      "badge": "gd",
+      "swatch": "p-hdf"
+    },
+    {
+      "id": "ply",
+      "name": "بلايوود",
+      "desc": "طبقات متعاكسة — مقاوم للمياه",
+      "price": 110,
+      "badge": "gd",
+      "swatch": "p-ply"
+    },
+    {
+      "id": "solid",
+      "name": "خشب صلب طبيعي",
+      "desc": "فخامة ومتانة — الأعلى سعراً",
+      "price": 160,
+      "badge": "lux",
+      "swatch": "p-solid"
+    }
+  ],
+  "door": [
+    {
+      "id": "melamine",
+      "name": "ميلامين مطفي",
+      "desc": "هادئ وعصري — ألوان سادة",
+      "price": 0,
+      "badge": "eco",
+      "swatch": "p-melamine",
+      "priceNote": "مشمول"
+    },
+    {
+      "id": "pvc",
+      "name": "PVC محفور",
+      "desc": "كلاسيكي / ريفي — حفر بارز",
+      "price": 55,
+      "badge": "mid",
+      "swatch": "p-pvc"
+    },
+    {
+      "id": "hpl",
+      "name": "HPL لامينيت",
+      "desc": "مقاوم للخدش والحرارة والرطوبة",
+      "price": 65,
+      "badge": "gd",
+      "swatch": "p-hpl"
+    },
+    {
+      "id": "acrylic",
+      "name": "أكريليك لامع/مطفي",
+      "desc": "مقفل بالليزر — عاكس للضوء",
+      "price": 75,
+      "badge": "gd",
+      "swatch": "p-acrylic"
+    },
+    {
+      "id": "glass",
+      "name": "زجاج",
+      "desc": "إطار ألومنيوم — شفاف أو مطفي",
+      "price": 100,
+      "badge": "lux",
+      "swatch": "p-glass"
+    },
+    {
+      "id": "veneer",
+      "name": "فينير خشبي",
+      "desc": "قشرة طبيعية — عروق دافئة",
+      "price": 120,
+      "badge": "lux",
+      "swatch": "p-veneer"
+    }
+  ],
+  "counter": [
+    {
+      "id": "gran_l",
+      "name": "جرانيت محلي",
+      "desc": "يتحمل الحرارة — ألوان محدودة",
+      "price": 40,
+      "badge": "eco",
+      "swatch": "p-gran-l"
+    },
+    {
+      "id": "gran_i",
+      "name": "جرانيت مستورد",
+      "desc": "ألوان أرقى — مصادر عالمية",
+      "price": 75,
+      "badge": "mid",
+      "swatch": "p-gran-i"
+    },
+    {
+      "id": "quartz",
+      "name": "كوارتز",
+      "desc": "غير مسامي — يحاكي الرخام",
+      "price": 110,
+      "badge": "gd",
+      "swatch": "p-quartz"
+    },
+    {
+      "id": "porce",
+      "name": "بورسلان",
+      "desc": "مقاوم تماماً — سطح نحيف عصري",
+      "price": 200,
+      "badge": "lux",
+      "swatch": "p-porce"
+    },
+    {
+      "id": "corian",
+      "name": "كوريان",
+      "desc": "بدون فواصل — مغسلة مدمجة",
+      "price": 220,
+      "badge": "lux",
+      "swatch": "p-corian"
+    },
+    {
+      "id": "marble",
+      "name": "رخام طبيعي",
+      "desc": "عروق فريدة — يحتاج عناية",
+      "price": 270,
+      "badge": "lux",
+      "swatch": "p-marble"
+    }
+  ],
+  "acc": [
+    {
+      "id": "a0",
+      "name": "إكسسوار صيني تجاري",
+      "desc": "مفصلات بدون هيدروليك",
+      "price": 0,
+      "badge": "eco",
+      "swatch": "p-acc0",
+      "priceNote": "مشمول"
+    },
+    {
+      "id": "a1",
+      "name": "DTC صيني معتمد",
+      "desc": "Soft-close معتمد",
+      "price": 6,
+      "badge": "eco",
+      "swatch": "p-acc1"
+    },
+    {
+      "id": "a2",
+      "name": "Samet تركي",
+      "desc": "هيدروليك تركي أصلي",
+      "price": 10,
+      "badge": "mid",
+      "swatch": "p-acc2"
+    },
+    {
+      "id": "a3",
+      "name": "Hettich ألماني",
+      "desc": "إغلاق صامت طويل الأمد",
+      "price": 25,
+      "badge": "gd",
+      "swatch": "p-acc3"
+    },
+    {
+      "id": "a4",
+      "name": "Blum نمساوي",
+      "desc": "قضبان مخفية هيدروليكية",
+      "price": 60,
+      "badge": "lux",
+      "swatch": "p-acc4"
+    },
+    {
+      "id": "a5",
+      "name": "Blum منظومة كاملة",
+      "desc": "Aventos + Legrabox كاملة",
+      "price": 120,
+      "badge": "lux",
+      "swatch": "p-acc5"
+    }
+  ],
+  "height": [
+    {
+      "id": "h_std",
+      "name": "ارتفاع قياسي (80 سم)",
+      "desc": "مشمول في السعر الأساسي",
+      "price": 0,
+      "badge": "eco",
+      "priceNote": "مشمول"
+    },
+    {
+      "id": "h_ext",
+      "name": "ارتفاع ممتد (90–100 سم)",
+      "desc": "تطويل الأبواب العلوية",
+      "price": 20,
+      "badge": "mid"
+    },
+    {
+      "id": "h_full",
+      "name": "تقفيل كامل للسقف",
+      "desc": "طابق إضافي — مودرن",
+      "price": 50,
+      "badge": "lux"
+    }
+  ],
+  "handle": [
+    {
+      "id": "ha_std",
+      "name": "مقابض خارجية تقليدية",
+      "desc": "براغي على وجه الباب",
+      "price": 0,
+      "badge": "eco",
+      "priceNote": "مشمول"
+    },
+    {
+      "id": "ha_gola",
+      "name": "Gola مخفية ألومنيوم",
+      "desc": "مجرى مدمج في الهيكل",
+      "price": 10,
+      "badge": "mid"
+    },
+    {
+      "id": "ha_push",
+      "name": "Push to Open",
+      "desc": "تفتح بلمسة — بدون مقبض",
+      "price": 18,
+      "badge": "gd"
+    }
+  ],
+  "light": [
+    {
+      "id": "l_none",
+      "name": "بدون إضاءة",
+      "desc": "—",
+      "price": 0,
+      "badge": "eco",
+      "priceNote": "مشمول"
+    },
+    {
+      "id": "l_led",
+      "name": "LED مع بروفايل ألومنيوم",
+      "desc": "إنارة سطح العمل",
+      "price": 8,
+      "badge": "mid"
+    },
+    {
+      "id": "l_smart",
+      "name": "LED ذكية بحساس",
+      "desc": "تضيء تلقائياً بالحركة",
+      "price": 15,
+      "badge": "gd"
+    }
+  ],
+  "finish": [
+    {
+      "id": "f_none",
+      "name": "بدون إضافات",
+      "desc": "حافة قياسية مشمولة",
+      "price": 0,
+      "badge": "eco",
+      "priceNote": "مشمول"
+    },
+    {
+      "id": "f_bull",
+      "name": "Double Bullnose",
+      "desc": "حافة دائرية ناعمة",
+      "price": 5,
+      "badge": "mid"
+    },
+    {
+      "id": "f_45",
+      "name": "شطف 45° ليزر",
+      "desc": "حافة مخفية فاخرة",
+      "price": 10,
+      "badge": "gd"
+    },
+    {
+      "id": "f_back",
+      "name": "Backsplash (60 سم)",
+      "desc": "الرخام يصعد لتغطية الجدار",
+      "price": 50,
+      "badge": "lux"
+    }
+  ],
+  "addons": [
+    {
+      "id": "oven_eco",
+      "name": "فرن مدمج — اقتصادي",
+      "sub": "تركي / صيني",
+      "price": 130
+    },
+    {
+      "id": "oven_mid",
+      "name": "فرن مدمج — متوسط",
+      "sub": "إيطالي / براند معروف",
+      "price": 220
+    },
+    {
+      "id": "oven_lux",
+      "name": "فرن مدمج — فاخر",
+      "sub": "Bosch / Miele",
+      "price": 450
+    },
+    {
+      "id": "hob_eco",
+      "name": "سطح طبخ — 4 شعلات غاز",
+      "sub": "اقتصادي",
+      "price": 80
+    },
+    {
+      "id": "hob_mid",
+      "name": "سطح طبخ — 5 شعلات / سيراميك",
+      "sub": "متوسط",
+      "price": 170
+    },
+    {
+      "id": "hob_lux",
+      "name": "سطح طبخ — سيراميك ذكي",
+      "sub": "فاخر",
+      "price": 380
+    },
+    {
+      "id": "hood_und",
+      "name": "شفاط Under-cabinet",
+      "sub": "كلاسيكي",
+      "price": 65
+    },
+    {
+      "id": "hood_t",
+      "name": "شفاط ديكوري T-Shape",
+      "sub": "زجاجي / حائط",
+      "price": 140
+    },
+    {
+      "id": "hood_isl",
+      "name": "شفاط جزيرة Island Hood",
+      "sub": "معلق وسطي",
+      "price": 290
+    },
+    {
+      "id": "dw_semi",
+      "name": "غسالة صحون شبه مدمجة",
+      "sub": "لوحة تحكم ظاهرة",
+      "price": 190
+    },
+    {
+      "id": "dw_full",
+      "name": "غسالة صحون مدمجة كاملاً",
+      "sub": "مخفية وراء الباب",
+      "price": 340
+    },
+    {
+      "id": "mw",
+      "name": "ميكروويف مدمج",
+      "sub": "متوسط إلى فاخر",
+      "price": 150
+    },
+    {
+      "id": "corner_lem",
+      "name": "سلة زاوية LeMans",
+      "sub": "نصف دائرية",
+      "price": 50
+    },
+    {
+      "id": "corner_mag",
+      "name": "زاوية Magic Corner",
+      "sub": "سحب كامل للخارج",
+      "price": 90
+    },
+    {
+      "id": "pantry",
+      "name": "صيدلية مؤونة Pantry",
+      "sub": "5-6 سلال طولية",
+      "price": 180
+    },
+    {
+      "id": "spice",
+      "name": "سلة زجاجات / بهارات",
+      "sub": "درج نحيف جانب الفرن",
+      "price": 35
+    },
+    {
+      "id": "bin",
+      "name": "سلة مهملات مزدوجة",
+      "sub": "تخرج مع الباب",
+      "price": 40
+    },
+    {
+      "id": "org_plas",
+      "name": "مقسم أدراج — بلاستيك",
+      "sub": "ملاعق وأدوات",
+      "price": 12
+    },
+    {
+      "id": "org_wood",
+      "name": "مقسم أدراج — خشب / ألومنيوم",
+      "sub": "فاخر قابل للتعديل",
+      "price": 35
+    }
+  ]
+}
